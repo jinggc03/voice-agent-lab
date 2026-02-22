@@ -1,5 +1,9 @@
 # voice-agent-lab
 
+![Status](https://img.shields.io/badge/status-experimental-blue)
+![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)
+![Local-first](https://img.shields.io/badge/AI-local--first-green)
+
 🌐 **Language**
 - 🇺🇸 English (default)
 - 🇪🇸 [Versión en español ↓](#version-en-espanol)
@@ -8,6 +12,13 @@ Local-first AI systems engineering project for real-time voice interaction.
 
 `voice-agent-lab` showcases how to orchestrate heterogeneous local runtimes (`whisper.cpp`, `Ollama`, `Piper`) into a reproducible production-style pipeline with deterministic setup and observable execution.
 
+## Who is this for?
+
+This project is designed for:
+- engineers exploring local-first AI systems
+- developers learning agent orchestration
+- educators demonstrating end-to-end AI pipelines
+
 ## What this project demonstrates
 
 - Local AI orchestration across heterogeneous runtimes
@@ -15,6 +26,23 @@ Local-first AI systems engineering project for real-time voice interaction.
 - Voice interaction pipelines
 - Agent-ready architecture
 - Product-oriented engineering approach
+
+## Engineering Highlights
+
+- Deterministic local setup (one-command bootstrap)
+- Multi-runtime orchestration (CLI + HTTP boundaries)
+- Language-adaptive interaction loop
+- Observable execution pipeline
+
+## What you learn from this repo
+
+- How STT, LLM, and TTS systems integrate in practice
+- How to orchestrate heterogeneous AI runtimes
+- How to design reproducible AI environments
+
+## Demo (real execution)
+
+![Terminal demo run](img/demo-terminal.png)
 
 ## Why local-first?
 
@@ -25,7 +53,7 @@ Local-first AI systems engineering project for real-time voice interaction.
 
 ## 🧠 System Overview
 
-AI Systems Engineering Lab focused on local runtime orchestration (`STT + LLM + TTS`) with dynamic multilingual routing.
+AI Systems Engineering Lab to experiment with local runtime orchestration (`STT + LLM + TTS`) and dynamic multilingual interaction.
 
 ### 1) High-level architecture
 
@@ -42,10 +70,6 @@ flowchart LR
         P --> TR["Transcript Store\n(data/transcripts/latest.txt)"]
     end
 ```
-
-### Demo (real execution)
-
-![Terminal demo run](img/demo-terminal.png)
 
 ### 2) Pipeline flow
 
@@ -107,6 +131,10 @@ Architecture Decision Records (ADR) for key system-level decisions:
 
 - [`docs/engineering_decisions/`](docs/engineering_decisions/)
 - Public release checklist: [`docs/release_checklist.md`](docs/release_checklist.md)
+
+## License
+
+MIT License — see [`LICENSE`](LICENSE) for details.
 
 ## Repository Artifact & Media Policy
 
