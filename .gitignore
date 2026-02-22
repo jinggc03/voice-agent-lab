@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+
+# Environment files
+.env
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Data artifacts (keep folders, ignore generated files)
+data/input/*
+data/output/*
+data/transcripts/*
+!data/input/.gitkeep
+!data/output/.gitkeep
+!data/transcripts/.gitkeep

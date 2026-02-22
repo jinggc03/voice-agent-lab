@@ -1,0 +1,31 @@
+app:
+  name: voice-agent-lab
+  environment: dev
+  log_level: INFO
+
+audio:
+  seconds: 6
+  input_device: ":0"
+  sample_rate: 16000
+
+stt:
+  engine: whispercpp
+  language: es
+  binary_path: tools/whisper.cpp/whisper-cli
+  model_path: tools/whisper.cpp/models/ggml-small.bin
+
+llm:
+  provider: ollama
+  base_url: http://localhost:11434
+  model: qwen2.5:7b-instruct
+  timeout_seconds: 45
+
+tts:
+  engine: piper
+  binary_path: tools/piper/piper
+  model_path: tools/piper/models/es_ES-sharvard-medium.onnx
+
+data:
+  input_dir: data/input
+  output_dir: data/output
+  transcripts_dir: data/transcripts
