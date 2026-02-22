@@ -40,7 +40,7 @@ Expected:
 ## 4) Media and artifacts policy
 
 Confirm:
-- demo/diagram images are versioned (`img/demo-terminal.png`, `img/diagrams/*`)
+- demo image is versioned (`img/demo-terminal.png`)
 - generated runtime outputs are not versioned (`data/**/*.wav`, `data/transcripts/*.txt`)
 - downloaded models/binaries are not versioned (`tools/**/models/*`, `tools/**/whisper-cli`, `tools/**/piper`)
 

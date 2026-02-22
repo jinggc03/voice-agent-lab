@@ -50,8 +50,5 @@ tools/**/models/*.bin
 tools/**/models/*.onnx
 tools/**/models/*.json
 
-# Rendered media that should be versioned
+# Versioned media allowlist
 !img/demo-terminal.png
-!img/diagrams/
-!img/diagrams/*.svg
-!img/diagrams/*.png

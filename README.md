@@ -29,8 +29,6 @@ AI Systems Engineering Lab focused on local runtime orchestration (`STT + LLM + 
 
 ### 1) High-level architecture
 
-![Architecture](img/diagrams/architecture.svg)
-
 ```mermaid
 flowchart LR
     subgraph Local["Local Execution (macOS)"]
@@ -51,8 +49,6 @@ flowchart LR
 
 ### 2) Pipeline flow
 
-![Pipeline](img/diagrams/pipeline.svg)
-
 ```mermaid
 flowchart TD
     A["Recording"] --> B["Transcription"]
@@ -65,8 +61,6 @@ flowchart TD
 ```
 
 ### 3) Multilingual intelligence
-
-![Multilingual](img/diagrams/multilingual.svg)
 
 ```mermaid
 flowchart TD
@@ -86,8 +80,6 @@ flowchart TD
 
 ### 4) Runtime orchestration
 
-![Runtime Flow](img/diagrams/runtime-flow.svg)
-
 ```mermaid
 flowchart LR
     PY["Python orchestrator"] -->|"subprocess"| FFMPEG["ffmpeg"]
@@ -103,7 +95,7 @@ Detailed architecture docs:
 - [`docs/multilingual.md`](docs/multilingual.md)
 - [`docs/runtime-flow.md`](docs/runtime-flow.md)
 
-Mermaid sources for static renders:
+Source Mermaid files:
 - [`docs/diagrams/architecture.mmd`](docs/diagrams/architecture.mmd)
 - [`docs/diagrams/pipeline.mmd`](docs/diagrams/pipeline.mmd)
 - [`docs/diagrams/multilingual.mmd`](docs/diagrams/multilingual.mmd)
@@ -120,7 +112,6 @@ Architecture Decision Records (ADR) for key system-level decisions:
 
 Versioned in git:
 - `img/demo-terminal.png`
-- `img/diagrams/*.svg` and `img/diagrams/*.png`
 - source diagrams in `docs/diagrams/*.mmd`
 
 Not versioned in git:
