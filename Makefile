@@ -7,7 +7,7 @@ WHISPER_MODEL ?= tools/whisper.cpp/models/ggml-small.bin
 PIPER_BIN ?= tools/piper/piper
 PIPER_MODEL ?= tools/piper/models/es_ES-sharvard-medium.onnx
 
-.PHONY: help sync setup setup-macos setup-whisper run run-py check clean-audio doctor
+.PHONY: help sync setup setup-macos setup-whisper run run-py check diagrams clean-audio doctor
 
 help: ## Show available commands
 	@echo "Available targets:"
@@ -34,6 +34,9 @@ run-py: ## Run the app directly via uv
 
 check: ## Basic code validation (compileall)
 	uv run python -m compileall src
+
+diagrams: ## Render static diagram images from Mermaid sources
+	./scripts/render_diagrams.sh
 
 clean-audio: ## Remove generated WAV/TXT artifacts from data folders
 	@find data/input -maxdepth 1 -type f -name '*.wav' -delete 2>/dev/null || true

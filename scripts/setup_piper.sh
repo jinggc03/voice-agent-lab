@@ -5,12 +5,10 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PIPER_DIR="$ROOT_DIR/tools/piper"
 PIPER_VENV_DIR="$PIPER_DIR/.venv"
 MODELS_DIR="$PIPER_DIR/models"
-VOICE_NAME="${PIPER_VOICE_NAME:-es_ES-sharvard-medium}"
-VOICE_FILE="${VOICE_NAME}.onnx"
-VOICE_JSON_FILE="${VOICE_FILE}.json"
-VOICE_BASE_URL="${PIPER_VOICE_BASE_URL:-https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium}"
-MODEL_URL="${PIPER_VOICE_URL:-${VOICE_BASE_URL}/${VOICE_FILE}}"
-MODEL_JSON_URL="${PIPER_VOICE_JSON_URL:-${VOICE_BASE_URL}/${VOICE_JSON_FILE}}"
+PRIMARY_VOICE_NAME="${PIPER_VOICE_NAME:-es_ES-sharvard-medium}"
+PRIMARY_VOICE_BASE_URL="${PIPER_VOICE_BASE_URL:-https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/sharvard/medium}"
+EN_FALLBACK_VOICE_NAME="${PIPER_FALLBACK_VOICE_NAME:-en_US-lessac-medium}"
+EN_FALLBACK_VOICE_BASE_URL="${PIPER_FALLBACK_VOICE_BASE_URL:-https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium}"
 PIPER_RELEASE_API="${PIPER_RELEASE_API:-https://api.github.com/repos/OHF-Voice/piper1-gpl/releases/latest}"
 
 require_cmd() {
@@ -85,22 +83,38 @@ exec "$SCRIPT_DIR/.venv/bin/python" -m piper "$@"
 WRAPPER
 chmod +x "$PIPER_DIR/piper"
 
-echo "Ensuring default voice model (${VOICE_FILE})..."
-if [ ! -f "$MODELS_DIR/$VOICE_FILE" ]; then
-  curl -fL "$MODEL_URL" -o "$MODELS_DIR/$VOICE_FILE"
-fi
+ensure_voice_model() {
+  local voice_name="$1"
+  local base_url="$2"
+  local voice_file="${voice_name}.onnx"
+  local voice_json_file="${voice_file}.json"
+  local model_url="${base_url}/${voice_file}"
+  local model_json_url="${base_url}/${voice_json_file}"
 
-if [ ! -f "$MODELS_DIR/$VOICE_JSON_FILE" ]; then
-  curl -fL "$MODEL_JSON_URL" -o "$MODELS_DIR/$VOICE_JSON_FILE" || true
-fi
+  echo "Ensuring voice model (${voice_file})..."
+  if [ ! -f "$MODELS_DIR/$voice_file" ]; then
+    curl -fL "$model_url" -o "$MODELS_DIR/$voice_file"
+  fi
+
+  if [ ! -f "$MODELS_DIR/$voice_json_file" ]; then
+    curl -fL "$model_json_url" -o "$MODELS_DIR/$voice_json_file" || true
+  fi
+}
+
+ensure_voice_model "$PRIMARY_VOICE_NAME" "$PRIMARY_VOICE_BASE_URL"
+ensure_voice_model "$EN_FALLBACK_VOICE_NAME" "$EN_FALLBACK_VOICE_BASE_URL"
 
 "$PIPER_DIR/piper" --help >/dev/null
 
-if [ ! -f "$MODELS_DIR/$VOICE_FILE" ]; then
-  echo "Expected voice model not found: $MODELS_DIR/$VOICE_FILE"
+if [ ! -f "$MODELS_DIR/${PRIMARY_VOICE_NAME}.onnx" ]; then
+  echo "Expected primary voice model not found: $MODELS_DIR/${PRIMARY_VOICE_NAME}.onnx"
+  exit 1
+fi
+if [ ! -f "$MODELS_DIR/${EN_FALLBACK_VOICE_NAME}.onnx" ]; then
+  echo "Expected fallback voice model not found: $MODELS_DIR/${EN_FALLBACK_VOICE_NAME}.onnx"
   exit 1
 fi
 
 echo "✅ piper ready"
 echo "binary: $PIPER_DIR/piper"
-echo "voice:  $MODELS_DIR/$VOICE_FILE"
+echo "voices: $MODELS_DIR/${PRIMARY_VOICE_NAME}.onnx, $MODELS_DIR/${EN_FALLBACK_VOICE_NAME}.onnx"

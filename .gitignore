@@ -1,4 +1,10 @@
-# Python
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Python / uv
+.venv/
 __pycache__/
 *.py[cod]
 *.pyo
@@ -7,26 +13,45 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Virtual environments
-.venv/
-
-# Environment files
-.env
-
 # Build artifacts
 build/
 dist/
 *.egg-info/
 
-# IDE / OS
+# OS / editors
 .DS_Store
-.vscode/
 .idea/
+.vscode/
 
-# Data artifacts (keep folders, ignore generated files)
+# Runtime outputs (keep directory skeletons)
 data/input/*
 data/output/*
 data/transcripts/*
 !data/input/.gitkeep
 !data/output/.gitkeep
 !data/transcripts/.gitkeep
+
+# Tooling artifacts / downloaded runtimes
+tools/whisper.cpp/
+tools/piper/*
+!tools/piper/
+!tools/piper/README.md
+!tools/piper/.gitkeep
+!tools/piper/models/
+tools/piper/models/*
+!tools/piper/models/.gitkeep
+
+# Explicit binary/model exclusions
+tools/**/whisper-cli
+tools/piper/piper
+tools/**/build/
+tools/**/bin/
+tools/**/models/*.bin
+tools/**/models/*.onnx
+tools/**/models/*.json
+
+# Rendered media that should be versioned
+!img/demo-terminal.png
+!img/diagrams/
+!img/diagrams/*.svg
+!img/diagrams/*.png

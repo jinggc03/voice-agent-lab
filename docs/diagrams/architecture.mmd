@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph Local["Local Execution (macOS)"]
+        U["User Audio"] --> IN["Recording\n(data/input/user.wav)"]
+        W["whisper.cpp (STT)"] --> P["Python Orchestrator"]
+        P --> O["Ollama (LLM)"]
+        O --> P
+        P --> T["Piper (TTS)"]
+        T --> OUT["Audio Output\n(reply.wav + afplay)"]
+        IN --> W
+        P --> TR["Transcript Store\n(data/transcripts/latest.txt)"]
+    end

@@ -24,7 +24,7 @@ def main() -> None:
     console.print(f"[bold].env present:[/bold] {env_loaded}")
     console.print(f"[bold]STT model:[/bold] {settings.stt.model_path}")
     console.print(f"[bold]LLM model:[/bold] {settings.llm.model}")
-    console.print(f"[bold]TTS model:[/bold] {settings.tts.model_path}")
+    console.print(f"[bold]TTS default voice:[/bold] {settings.tts.default_voice}")
 
     try:
         result = run_once(settings=settings, console=console)
@@ -33,8 +33,10 @@ def main() -> None:
         raise SystemExit(1) from exc
 
     console.print(f"[bold]Transcript saved:[/bold] {result.transcript_path}")
+    console.print(f"[bold]Detected language:[/bold] {result.detected_language}")
     console.print(f"[bold]User audio:[/bold] {result.user_audio_path}")
     console.print(f"[bold]Reply audio:[/bold] {result.reply_audio_path}")
+    console.print(f"[bold]TTS model used:[/bold] {result.tts_model_path}")
 
 
 if __name__ == "__main__":

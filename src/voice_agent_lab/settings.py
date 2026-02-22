@@ -55,6 +55,9 @@ class TTSSettings:
     engine: str
     binary_path: Path
     model_path: Path
+    models_dir: Path
+    default_voice: str
+    voices: dict[str, str]
 
 
 @dataclass(frozen=True)
@@ -130,7 +133,7 @@ def load_settings(config_rel_path: str = "configs/dev.yaml") -> Settings:
                 str(stt_cfg.get("model_path", "tools/whisper.cpp/models/ggml-small.bin")),
             ),
         ),
-        language=str(stt_cfg.get("language", "es")),
+        language=str(stt_cfg.get("language", "auto")),
     )
 
     llm = LLMSettings(
@@ -140,19 +143,33 @@ def load_settings(config_rel_path: str = "configs/dev.yaml") -> Settings:
         timeout_seconds=int(llm_cfg.get("timeout_seconds", 45)),
     )
 
+    tts_model_path = _resolve_path(
+        root,
+        os.getenv(
+            "PIPER_MODEL",
+            str(tts_cfg.get("model_path", "tools/piper/models/es_ES-sharvard-medium.onnx")),
+        ),
+    )
+    tts_models_dir = _resolve_path(
+        root,
+        str(tts_cfg.get("models_dir", str(tts_model_path.parent))),
+    )
+    raw_voices = tts_cfg.get("voices", {})
+    voices: dict[str, str] = {}
+    if isinstance(raw_voices, dict):
+        for key, value in raw_voices.items():
+            voices[str(key).strip().lower()] = str(value).strip()
+
     tts = TTSSettings(
         engine=str(tts_cfg.get("engine", "piper")),
         binary_path=_resolve_path(
             root,
             os.getenv("PIPER_BIN", str(tts_cfg.get("binary_path", "tools/piper/piper"))),
         ),
-        model_path=_resolve_path(
-            root,
-            os.getenv(
-                "PIPER_MODEL",
-                str(tts_cfg.get("model_path", "tools/piper/models/es_ES-sharvard-medium.onnx")),
-            ),
-        ),
+        model_path=tts_model_path,
+        models_dir=tts_models_dir,
+        default_voice=str(tts_cfg.get("default_voice", "en_US-lessac-medium.onnx")),
+        voices=voices,
     )
 
     data = DataSettings(

@@ -1,0 +1,6 @@
+flowchart LR
+    PY["Python orchestrator"] -->|"subprocess"| FFMPEG["ffmpeg"]
+    PY -->|"subprocess"| WH["whisper-cli"]
+    PY -->|"HTTP"| OL["Ollama API"]
+    PY -->|"subprocess"| PI["piper"]
+    PY -->|"subprocess"| AF["afplay"]

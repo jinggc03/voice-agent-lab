@@ -10,7 +10,7 @@ audio:
 
 stt:
   engine: whispercpp
-  language: es
+  language: auto
   binary_path: tools/whisper.cpp/whisper-cli
   model_path: tools/whisper.cpp/models/ggml-small.bin
 
@@ -24,6 +24,11 @@ tts:
   engine: piper
   binary_path: tools/piper/piper
   model_path: tools/piper/models/es_ES-sharvard-medium.onnx
+  models_dir: tools/piper/models
+  default_voice: en_US-lessac-medium.onnx
+  voices:
+    es: es_ES-sharvard-medium.onnx
+    en: en_US-lessac-medium.onnx
 
 data:
   input_dir: data/input

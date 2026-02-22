@@ -1,0 +1,13 @@
+flowchart TD
+    A["Audio"] --> B["STT"]
+    B --> C{"Detected Language"}
+    C -->|es| VES["es_ES-sharvard-medium"]
+    C -->|en| VEN["en_US-lessac-medium"]
+    C -->|other| VDEF["fallback: en_US-lessac-medium"]
+    C --> P["Prompt: respond in same language"]
+    P --> L["LLM response"]
+    L --> S["Piper synthesis"]
+    VES --> S
+    VEN --> S
+    VDEF --> S
+    S --> O["Playback + transcript"]
